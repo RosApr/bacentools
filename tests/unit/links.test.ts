@@ -5,6 +5,18 @@ import { GRUPOS_SPB } from '@/lib/links-spb';
 import { FONTES_SPB } from '@/lib/spb/catalogo';
 
 const todos = GRUPOS.flatMap((g) => g.links);
+const todosComSpb = [...todos, ...GRUPOS_SPB.flatMap((g) => g.links)];
+
+describe('data de conferência dos documentos', () => {
+  it('conferidoEm é AAAA-MM-DD, não está no futuro e só aparece em documento com versão', () => {
+    const hoje = new Date().toISOString().slice(0, 10);
+    for (const l of todosComSpb.filter((x) => x.conferidoEm)) {
+      expect(l.conferidoEm, l.titulo).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(l.conferidoEm! <= hoje, l.titulo).toBe(true);
+      expect(l.versao, l.titulo).toBeTruthy();
+    }
+  });
+});
 
 describe('links oficiais do Pix', () => {
   it('só apontam para o BCB (ou para o GitHub do BCB) e por HTTPS', () => {

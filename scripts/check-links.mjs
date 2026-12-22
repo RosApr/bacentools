@@ -24,7 +24,9 @@ const status = { revisadoEm: LINKS_CONFERIDOS_EM, verificadoEm: new Date().toISO
 await writeFile(new URL('../public/data/links-status.json', import.meta.url), JSON.stringify(status, null, 2) + '\n');
 
 const resumo = quebrados.length
-  ? `### ✘ ${quebrados.length} de ${status.total} links com problema\n\n${quebrados.map((q) => `- [${q.titulo}](${q.url}): ${q.motivo}`).join('\n')}\n`
+  ? `### ✘ ${quebrados.length} de ${status.total} links com problema\n\n${quebrados.map((q) => `- [${q.titulo}](${q.url}): ${q.motivo}`).join('\n')}\n\n` +
+    'Quer ajudar? Ache a versão nova no site do BCB e troque o endereço em `src/lib/links.ts` ou `src/lib/links-spb.ts` ' +
+    '([passo a passo](https://github.com/vieiraes/bacentools/blob/main/CONTRIBUTING.md#sua-primeira-contribuição)). Toda contribuição aceita ganha crédito na página de Novidades do site.\n'
   : `### ✔ Todos os ${status.total} links funcionando\n`;
 if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, resumo);
 await writeFile(new URL('../links-check-report.md', import.meta.url), resumo);

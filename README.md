@@ -8,12 +8,13 @@ Consultas rápidas e simuladores do dia a dia de quem trabalha com pagamentos in
 
 ### 🔗 [bacentools.web.app](https://bacentools.web.app)
 
-**Versão 0.2.0** (08/12/2026) · [o que mudou](https://bacentools.web.app/novidades/)
+**Versão 0.2.1** (22/12/2026) · [o que mudou](https://bacentools.web.app/novidades/)
 
 [![CI](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml)
 [![Dados](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml)
 [![Licença](https://img.shields.io/badge/licença-Apache%202.0-0b4f9c)](LICENSE)
-![Testes](https://img.shields.io/badge/testes-310%20unit%20%2B%20194%20E2E-2e7d32)
+![Testes](https://img.shields.io/badge/testes-311%20unit%20%2B%20196%20E2E-2e7d32)
+[![Contribuições bem-vindas](https://img.shields.io/badge/contribuições-bem--vindas-2e7d32)](CONTRIBUTING.md#sua-primeira-contribuição)
 ![Acessibilidade](https://img.shields.io/badge/axe-WCAG%202.2%20AA-0b4f9c)
 ![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs)
 
@@ -158,6 +159,16 @@ npm run e2e          # build estático + Playwright (desktop e celular)
 ## 🤝 Contribuindo
 
 Contribuições são muito bem-vindas, de ferramentas novas a correções e testes. Leia o [guia de contribuição](CONTRIBUTING.md) e abra uma [issue](https://github.com/vieiraes/bacentools/issues/new/choose) para conversar. Informação sobre o Pix só entra com fonte oficial do BCB.
+
+**Primeira vez?** Comece pelas issues [good first issue](https://github.com/vieiraes/bacentools/labels/good%20first%20issue). A mais comum é trocar o link de um documento do BCB que saiu versão nova: os passos estão em [Sua primeira contribuição](CONTRIBUTING.md#sua-primeira-contribuição). Nas páginas de links oficiais, cada documento mostra a data em que foi conferido, e é por ela que se vê o que está precisando de revisão.
+
+Toda contribuição aceita ganha crédito na página de [Novidades](https://bacentools.web.app/novidades/) do site e na lista abaixo.
+
+### 🙌 Quem já contribuiu
+
+| | Contribuição |
+|---|---|
+| [@victorvlr](https://github.com/victorvlr) | Avisou da versão 6.01 do Manual de Segurança do SFN e propôs a troca dos links ([#3](https://github.com/vieiraes/bacentools/pull/3)) |
 
 ## 👤 Criador
 

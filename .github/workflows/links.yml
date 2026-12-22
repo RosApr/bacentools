@@ -37,7 +37,7 @@ jobs:
           titulo="Links oficiais quebrados"
           n=$(gh issue list --state open --search "in:title \"$titulo\"" --json number -q '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --body-file links-check-report.md
-          else gh issue create --title "$titulo" --body-file links-check-report.md; fi
+          else gh issue create --title "$titulo" --body-file links-check-report.md --label "good first issue" --label "help wanted" --label documento-bcb; fi
           exit 1
       - name: Fechar a issue quando tudo voltar a funcionar
         if: steps.check.outcome == 'success'

@@ -10,10 +10,23 @@ export const ROTULO_TIPO: Record<TipoNovidade, string> = {
   correcao: 'Correção',
 };
 
-export interface Novidade { tipo: TipoNovidade; texto: string; link?: string }
+/** credito: quem contribuiu pelo GitHub (issue ou pull request), com o perfil e o endereço da contribuição */
+export interface Credito { nome: string; perfil: string; contribuicao: string }
+export interface Novidade { tipo: TipoNovidade; texto: string; link?: string; credito?: Credito }
 export interface Versao { versao: string; data: string; titulo: string; itens: Novidade[] }
 
 export const VERSOES: Versao[] = [
+  {
+    versao: '0.2.1',
+    data: '2026-12-22',
+    titulo: 'Dicionário de Domínios de 18/12 e dados atualizados',
+    itens: [
+      { tipo: 'regras', texto: 'Link do Dicionário de Domínios do Catálogo do SFN trocado para a versão de 18/12/2026 (a anterior saiu do ar no site do BCB). Os valores dos domínios da TED não mudaram.', link: '/spb/links/' },
+      { tipo: 'melhoria', texto: 'Links oficiais: cada documento com versão mostra a data em que conferimos no BCB que ela é a vigente.', link: '/links-pix/' },
+      { tipo: 'melhoria', texto: 'Quem contribui pelo GitHub agora aparece com crédito nesta página.' },
+      { tipo: 'melhoria', texto: 'Bancos e participantes do Pix com a cópia mais recente dos dados do BCB.' },
+    ],
+  },
   {
     versao: '0.2.0',
     data: '2026-12-08',
@@ -26,7 +39,7 @@ export const VERSOES: Versao[] = [
       { tipo: 'novo', texto: 'Versão do site no rodapé e esta página de novidades.' },
       { tipo: 'regras', texto: 'Catálogo de erros atualizado para a API do DICT 2.13.0: erro AccountTypeInvalid (conta-salário não pode ter chave Pix) e regra de contagem de fichas para respostas 400 e 5XX.', link: '/erros-pix/dict-400-account-type-invalid/' },
       { tipo: 'regras', texto: 'Regulamento Pix conferido com as Resoluções BCB 587, 597 e 603/2026.' },
-      { tipo: 'regras', texto: 'Links oficiais: Manual de Segurança do SFN 6.01 (volumes I e II) e API do DICT 2.13.0.', link: '/spb/links/' },
+      { tipo: 'regras', texto: 'Links oficiais: Manual de Segurança do SFN 6.01 (volumes I e II) e API do DICT 2.13.0.', link: '/spb/links/', credito: { nome: 'victorvlr', perfil: 'https://github.com/victorvlr', contribuicao: 'https://github.com/vieiraes/bacentools/pull/3' } },
       { tipo: 'regras', texto: 'SPB e TED conferidos com o BCB: mensagens, domínios, erros e grade horária do STR sem mudança (Catálogo 5.13).' },
       { tipo: 'correcao', texto: 'A página não pula mais para o lado ao abrir um menu ou uma lista de seleção.' },
     ],

@@ -43,6 +43,11 @@ export default function Page() {
                   <Typography variant="body2" sx={{ pt: 0.25 }}>
                     {n.texto}
                     {n.link && <> <Link component={NextLink} href={n.link} aria-label={`Abrir: ${n.texto.split(/[:.]/)[0]}`}>Abrir</Link></>}
+                    {n.credito && (
+                      <Box component="span" data-testid="credito" sx={{ display: 'block', color: 'text.secondary', mt: 0.25 }}>
+                        Contribuição de <Link href={n.credito.perfil}>@{n.credito.nome}</Link> (<Link href={n.credito.contribuicao}>ver no GitHub</Link>). Obrigado!
+                      </Box>
+                    )}
                   </Typography>
                 </Box>
               ))}

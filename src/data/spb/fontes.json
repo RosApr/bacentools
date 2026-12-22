@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-10-13",
+ "geradoEm": "2026-12-22",
  "versao": "5.13",
  "producao": "2026-10-24",
  "versaoAnterior": "5.12",
@@ -32,8 +32,8 @@
  },
  "dominios": {
   "titulo": "Dicionário de Domínios do Catálogo de Serviços do SFN",
-  "arquivo": "Dom20261009.xls",
-  "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Catalogos/Documentos_auxiliares/Dicionario_dominios/Dom20261009.xls"
+  "arquivo": "Dom20261218.xls",
+  "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Catalogos/Documentos_auxiliares/Dicionario_dominios/Dom20261218.xls"
  },
  "erros": {
   "titulo": "Relação de Códigos de Erros do Catálogo de Serviços do SFN",

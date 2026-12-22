@@ -23,6 +23,8 @@ test('imagens do README', async ({ page }, info) => {
   await page.getByTestId('split-xml-resultado').waitFor();
   await foto(page, 'split-payment', true);
   await page.goto('/mudancas-pix/');
+  // a contagem "faltam N dias" só aparece depois da hidratação: sinal de página pronta
+  await page.getByTestId('mudanca-cobranca-hibrida').getByTestId('contagem').waitFor();
   await foto(page, 'mudancas-pix');
   await page.goto('/cnpj-alfanumerico/');
   await page.getByTestId('cnpj-entrada').fill('12.ABC.345/01DE-35');

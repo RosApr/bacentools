@@ -1,0 +1,20 @@
+name: 📄 Documento do BCB desatualizado
+description: Saiu versão nova de um manual, catálogo ou planilha, ou um link oficial quebrou
+labels: [documento-bcb, good first issue]
+body:
+  - type: input
+    id: documento
+    attributes: { label: Documento, placeholder: "Dicionário de Domínios do Catálogo do SFN" }
+    validations: { required: true }
+  - type: input
+    id: pagina
+    attributes: { label: Página do BacenTools onde ele aparece, placeholder: "https://bacentools.web.app/spb/links/" }
+  - type: input
+    id: novo
+    attributes: { label: Endereço da versão nova no site do BCB, description: "Se souber. Sem ele a gente procura." }
+  - type: textarea
+    id: detalhes
+    attributes: { label: O que mudou, description: "Versão, data de publicação ou o erro que o link antigo dá." }
+  - type: markdown
+    attributes:
+      value: "Quer fazer a troca você mesmo? Os passos estão em [Sua primeira contribuição](https://github.com/vieiraes/bacentools/blob/main/CONTRIBUTING.md#sua-primeira-contribuição). Toda contribuição aceita ganha crédito na página de Novidades do site."

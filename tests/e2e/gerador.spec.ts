@@ -49,6 +49,18 @@ test('links oficiais: agrupados, abrem fora do site e só apontam para o BCB', a
   }
 });
 
+test('links oficiais: documento com versão mostra quando foi conferido; convite para contribuir', async ({ page }) => {
+  await mockSources(page);
+  await page.goto('/spb/links/');
+  const dicionario = page.getByRole('listitem').filter({ has: page.getByRole('link', { name: 'Dicionário de Domínios' }) });
+  await expect(dicionario.getByTestId('conferido-em')).toHaveText('conferido em 22/12/2026');
+  expect(await page.getByTestId('conferido-em').count()).toBeGreaterThan(5);
+  await expect(page.getByTestId('convite-contribuir').getByRole('link', { name: 'mande a correção' })).toHaveAttribute('href', /CONTRIBUTING\.md#sua-primeira-contribui/);
+  await page.getByTestId('convite-contribuir').getByRole('link', { name: 'Novidades' }).click();
+  await expect(page).toHaveURL('/novidades/');
+  await expect(page.getByTestId('credito').first()).toContainText('Contribuição de @victorvlr');
+});
+
 test('links oficiais: link que caiu na última verificação aparece marcado', async ({ page }) => {
   await mockSources(page);
   const url = 'https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/IX_ManualdeTemposdoPix.pdf';

@@ -9,6 +9,8 @@ export interface LinkOficial {
   url: string;
   /** versão vigente quando conferimos, se o documento informa */
   versao?: string;
+  /** AAAA-MM-DD em que conferimos no BCB que esta é a versão vigente; sem o campo, vale LINKS_CONFERIDOS_EM */
+  conferidoEm?: string;
   tipo: 'pdf' | 'zip' | 'xls' | 'pagina' | 'norma' | 'codigo';
 }
 

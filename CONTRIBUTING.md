@@ -9,6 +9,23 @@ O BacenTools foi criado por **[Bruno Vieira](https://github.com/vieiraes)**. Ao 
 - **Ferramenta nova:** comece por uma issue de ideia, para alinhar o escopo antes do código.
 - **Regras do Pix:** toda informação sobre o Pix precisa de **fonte oficial** (documento do BCB, com versão e seção). Veja como fizemos em [docs/pesquisa/erros-pix.md](docs/pesquisa/erros-pix.md). O que não estiver na fonte entra marcado como dedução, ou fica de fora.
 
+## Sua primeira contribuição
+O jeito mais rápido de começar é manter os **documentos oficiais em dia**. O BCB troca arquivos de lugar quando publica versão nova, e o link antigo quebra.
+
+1. Veja as issues com o rótulo [good first issue](https://github.com/vieiraes/bacentools/labels/good%20first%20issue). Toda segunda-feira uma verificação automática abre a issue **"Links oficiais quebrados"** com o que caiu.
+2. Ache a versão nova no site do BCB.
+3. Troque o endereço e a versão em `src/lib/links.ts` (Pix) ou `src/lib/links-spb.ts` (SPB e TED) e preencha `conferidoEm` com a data em que você conferiu (AAAA-MM-DD). Essa data aparece no site, ao lado do documento.
+4. Rode `npm run test -- tests/unit/links.test.ts` e abra o PR.
+
+Também vale abrir a issue **"Documento do BCB desatualizado"** só com o aviso, sem código.
+
+## Reconhecimento
+Toda contribuição aceita ganha crédito:
+- na página de **[Novidades](https://bacentools.web.app/novidades/)** do site, com o seu @ do GitHub e o link do PR ou da issue;
+- na seção **Quem já contribuiu** do [README](README.md#-quem-já-contribuiu).
+
+Avisos também contam: se a sua issue virou correção, o crédito é seu.
+
 ## Rodando localmente
 ```bash
 npm ci

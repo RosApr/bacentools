@@ -55,3 +55,4 @@ links-check-report.md
 
 # arquivos de apoio locais (prints, rascunhos)
 /tmp/
+firebase-debug*.log
