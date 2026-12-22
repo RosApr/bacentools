@@ -168,7 +168,7 @@ Toda contribuição aceita ganha crédito na página de [Novidades](https://bace
 
 | | Contribuição |
 |---|---|
-| [@victorvlr](https://github.com/victorvlr) | Avisou da versão 6.01 do Manual de Segurança do SFN e propôs a troca dos links ([#3](https://github.com/vieiraes/bacentools/pull/3)) |
+| [@victorvlr](https://github.com/victorvlr) | Avisou da versão 6.01 do Manual de Segurança do SFN, propôs a troca dos links e a descrição do Volume II ([#3](https://github.com/vieiraes/bacentools/pull/3)) |
 
 ## 👤 Criador
 

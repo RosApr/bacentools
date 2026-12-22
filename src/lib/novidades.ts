@@ -23,6 +23,7 @@ export const VERSOES: Versao[] = [
     itens: [
       { tipo: 'regras', texto: 'Link do Dicionário de Domínios do Catálogo do SFN trocado para a versão de 18/12/2026 (a anterior saiu do ar no site do BCB). Os valores dos domínios da TED não mudaram.', link: '/spb/links/' },
       { tipo: 'melhoria', texto: 'Links oficiais: cada documento com versão mostra a data em que conferimos no BCB que ela é a vigente.', link: '/links-pix/' },
+      { tipo: 'regras', texto: 'Links oficiais: descrição do Manual de Segurança do SFN, Volume II, mais precisa (certificados, origem de acesso e revogação, conferidos no documento).', link: '/spb/links/', credito: { nome: 'victorvlr', perfil: 'https://github.com/victorvlr', contribuicao: 'https://github.com/vieiraes/bacentools/pull/3' } },
       { tipo: 'melhoria', texto: 'Quem contribui pelo GitHub agora aparece com crédito nesta página.' },
       { tipo: 'melhoria', texto: 'Bancos e participantes do Pix com a cópia mais recente dos dados do BCB.' },
     ],
