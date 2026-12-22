@@ -5,6 +5,7 @@ Contribuições são bem-vindas: correções, novas ferramentas para quem trabal
 O BacenTools foi criado por **[Bruno Vieira](https://github.com/vieiraes)**. Ao contribuir, você concorda que sua contribuição será licenciada sob a [Apache 2.0](LICENSE). Quem redistribuir o projeto ou fizer uma versão derivada precisa manter o arquivo [NOTICE](NOTICE), com o crédito ao criador.
 
 ## Antes de começar
+- **Dúvidas e conversa:** use as [Discussions](https://github.com/vieiraes/bacentools/discussions).
 - **Ideias e bugs:** abra uma [issue](https://github.com/vieiraes/bacentools/issues/new/choose).
 - **Ferramenta nova:** comece por uma issue de ideia, para alinhar o escopo antes do código.
 - **Regras do Pix:** toda informação sobre o Pix precisa de **fonte oficial** (documento do BCB, com versão e seção). Veja como fizemos em [docs/pesquisa/erros-pix.md](docs/pesquisa/erros-pix.md). O que não estiver na fonte entra marcado como dedução, ou fica de fora.
@@ -24,7 +25,9 @@ Toda contribuição aceita ganha crédito:
 - na página de **[Novidades](https://bacentools.web.app/novidades/)** do site, com o seu @ do GitHub e o link do PR ou da issue;
 - na seção **Quem já contribuiu** do [README](README.md#-quem-já-contribuiu).
 
-Avisos também contam: se a sua issue virou correção, o crédito é seu.
+Avisos também contam: se a sua issue virou correção, o crédito é seu. E, se a sua mudança entrar por outro commit (por exemplo, quando o PR ficou em conflito), ela leva você como coautor (`Co-authored-by`), para o GitHub contar a contribuição no seu perfil.
+
+O mural de fotos do README é atualizado a cada contribuição aceita, no mesmo PR ou logo depois.
 
 ## Rodando localmente
 ```bash
@@ -43,6 +46,8 @@ npm run e2e        # build estático + Playwright (desktop e celular)
 - **Textos da interface** são em português do Brasil, simples e diretos.
 
 ## Pull requests
+A `main` é protegida: tudo entra por pull request, com a CI verde e a aprovação de quem mantém o projeto. Não há branch de staging; abra o PR direto contra a `main`.
+
 1. Faça um fork e crie uma branch a partir da `main`.
 2. Mantenha o PR pequeno e com um objetivo só.
 3. A CI precisa passar: lint, tipos, testes unitários (cobertura mínima) e E2E.

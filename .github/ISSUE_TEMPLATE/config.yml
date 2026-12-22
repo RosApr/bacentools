@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: 💬 Dúvidas e conversa
+    url: https://github.com/vieiraes/bacentools/discussions
+    about: Perguntas, ideias em aberto e conversa sobre o projeto.
   - name: 🔒 Vulnerabilidade de segurança
     url: https://github.com/vieiraes/bacentools/security/advisories/new
     about: Relate de forma privada.

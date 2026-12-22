@@ -160,11 +160,17 @@ npm run e2e          # build estático + Playwright (desktop e celular)
 
 Contribuições são muito bem-vindas, de ferramentas novas a correções e testes. Leia o [guia de contribuição](CONTRIBUTING.md) e abra uma [issue](https://github.com/vieiraes/bacentools/issues/new/choose) para conversar. Informação sobre o Pix só entra com fonte oficial do BCB.
 
+Dúvidas, ideias e conversa sobre o projeto ficam nas [Discussions](https://github.com/vieiraes/bacentools/discussions). Bugs e tarefas, nas [issues](https://github.com/vieiraes/bacentools/issues).
+
 **Primeira vez?** Comece pelas issues [good first issue](https://github.com/vieiraes/bacentools/labels/good%20first%20issue). A mais comum é trocar o link de um documento do BCB que saiu versão nova: os passos estão em [Sua primeira contribuição](CONTRIBUTING.md#sua-primeira-contribuição). Nas páginas de links oficiais, cada documento mostra a data em que foi conferido, e é por ela que se vê o que está precisando de revisão.
 
 Toda contribuição aceita ganha crédito na página de [Novidades](https://bacentools.web.app/novidades/) do site e na lista abaixo.
 
 ### 🙌 Quem já contribuiu
+
+<p>
+  <a href="https://github.com/victorvlr" title="victorvlr"><img src="https://github.com/victorvlr.png?size=96" width="64" height="64" alt="victorvlr" /></a>
+</p>
 
 | | Contribuição |
 |---|---|
