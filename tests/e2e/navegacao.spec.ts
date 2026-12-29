@@ -6,7 +6,7 @@ test.describe('navegação e SEO', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('BacenTools');
     const cards = page.getByRole('navigation', { name: 'Ferramentas do Pix' }).getByRole('link');
-    await expect(cards).toHaveCount(10);
+    await expect(cards).toHaveCount(11);
     await expect(page.getByRole('navigation', { name: 'Ferramentas do SPB' }).getByRole('link').first()).toHaveAttribute('href', '/spb/');
     for (const [name, path, h1] of [
       [/^Bancos/, '/bancos/', 'Bancos'],
@@ -17,6 +17,7 @@ test.describe('navegação e SEO', () => {
       [/^Decodificador de QR Code/, '/decodificador-pix/', 'Decodificador de QR Code Pix'],
       [/^Decodificador de EndToEndId/, '/identificadores-pix/', 'Decodificador de EndToEndId e UUID'],
       [/^Simulador de fichas/, '/simulador-dict/', 'Simulador de fichas do DICT'],
+      [/^Split payment/, '/split-payment/', 'Split payment da Reforma Tributária'],
       [/^Gerador e validador de CNPJ/, '/cnpj-alfanumerico/', 'Gerador e validador de CNPJ alfanumérico'],
     ] as const) {
       await page.goto('/');
