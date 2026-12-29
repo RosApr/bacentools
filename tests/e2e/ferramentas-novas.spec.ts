@@ -78,6 +78,19 @@ test.describe('CNPJ alfanumérico', () => {
 });
 
 test.describe('Split payment', () => {
+  test('manuais de dezembro: aviso, horários de corte e documentos oficiais do CGIBS', async ({ page }) => {
+    await mockSources(page);
+    await page.goto('/split-payment/');
+    await expect(page.getByTestId('split-novidades')).toContainText('Manual de Operações 1.1.0');
+    // Manual de Tempos 1.1.0, seção 5.2
+    await expect(page.getByTestId('split-cortes').getByRole('row').filter({ hasText: 'TED' })).toHaveText('TED12:3015:3019:0022:00');
+    const links = page.getByTestId('split-documentos').getByRole('link');
+    await expect(links).toHaveCount(8);
+    for (const l of await links.all()) await expect(l).toHaveAttribute('href', /^https:\/\/www\.cgibs\.gov\.br\/.+\.zip$/);
+    await page.getByRole('navigation', { name: 'Nesta página' }).getByRole('link', { name: 'Devoluções' }).click();
+    await expect(page.getByRole('heading', { name: 'E se o pagamento for devolvido?' })).toBeInViewport();
+  });
+
   test('calculadora: exemplo com pagamento parcial, corrigido e em aberto', async ({ page }) => {
     await mockSources(page);
     await page.goto('/split-payment/');

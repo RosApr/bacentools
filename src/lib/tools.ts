@@ -97,7 +97,7 @@ export const TOOLS: Tool[] = [
     description: 'Como a CBS e o IBS saem do pagamento entre empresas no Pix, na TED e no boleto: os dois modelos, a calculadora do valor segregado e o validador do bloco de tributo da pacs.008 e da pain.013.',
     icon: 'split',
     menu: 'Split payment (CBS e IBS)',
-    source: 'Manual de Operações do Split Payment 1.0.1 (CGIBS) e Catálogo de Mensagens do SPI 5.13.2 (BCB)',
+    source: 'Manual de Operações do Split Payment 1.1.0 (CGIBS) e Catálogo de Mensagens do SPI 5.13.2 (BCB)',
   },
   {
     path: '/cnpj-alfanumerico/',

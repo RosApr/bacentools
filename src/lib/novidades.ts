@@ -17,6 +17,18 @@ export interface Versao { versao: string; data: string; titulo: string; itens: N
 
 export const VERSOES: Versao[] = [
   {
+    versao: '0.2.3',
+    data: '2026-12-29',
+    titulo: 'Split payment atualizado com os manuais de dezembro',
+    itens: [
+      { tipo: 'regras', texto: 'Split payment conferido com o Manual de Operações 1.1.0 (Receita Federal e CGIBS, 21/12/2026). A fórmula da calculadora não mudou.', link: '/split-payment/' },
+      { tipo: 'novo', texto: 'Split payment: do pagamento ao repasse, com os horários de corte de cada meio de pagamento.', link: '/split-payment/#repasse' },
+      { tipo: 'novo', texto: 'Split payment: o que acontece com o tributo quando o pagamento é devolvido.', link: '/split-payment/#devolucoes' },
+      { tipo: 'novo', texto: 'Split payment: lista dos documentos oficiais, com a versão e o que saiu em dezembro.', link: '/split-payment/#documentos' },
+      { tipo: 'novo', texto: 'Página inicial: "O que há de novo", com as últimas mudanças do site, no lugar do cadastro de e-mail.' },
+    ],
+  },
+  {
     versao: '0.2.2',
     data: '2026-12-29',
     titulo: 'Novidades do BCB de dezembro: certificados, Manual de Padrões 2.11.0, UX 8.0, limites noturnos e Catálogo 5.14',

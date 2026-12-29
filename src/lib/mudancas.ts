@@ -235,14 +235,15 @@ export const MUDANCAS: Mudanca[] = [
     itens: [
       'Catálogo do SPI: o bloco "tributo" (documento fiscal e um registro para CBSSPLIT e outro para IBSSPLIT) entrou na pacs.008 e no camt.054 na versão 5.12.1 (produção em 28/06/2026) e está na pain.013 da versão 5.13.2.',
       'TED: grupo Split (VlrCBS, VlrIBS e CodDocFis) na STR0008 e na PAG0108 do Catálogo de Serviços do SFN 5.13.',
-      'Manual de Operações do Split Payment 1.0.1 (Receita Federal e CGIBS): fase 1 "B2B Opcional", com o modelo Inteligente (Pix estático, TED e TEF, o pagador informa) e o Super Inteligente (Pix dinâmico, Pix Automático e boleto, o recebedor informa e a Plataforma Pública pode corrigir).',
+      'Manual de Operações do Split Payment 1.1.0 (Receita Federal e CGIBS, aprovado pelo Ato Técnico Conjunto nº 17/2026): fase 1 "B2B Opcional", com o modelo Inteligente (Pix estático, TED e TEF, o pagador informa) e o Super Inteligente (Pix dinâmico, Pix Automático e boleto, o recebedor informa e a Plataforma Pública pode corrigir).',
+      'Novo na 1.1.0: repasse ao governo em D+1, contado do envio do Informe de Segregação, pelos eventos TES0038 (CBS) e STR0053 (IBS), e regras para devolução antes e depois desse informe.',
       'Adesão facultativa para quem paga ou cobra, mas adequação obrigatória para todo PSP dos arranjos da fase 1.',
       'API Pix (Manual de Padrões 2.11.0, IN BCB nº 798/2026): estruturas "tributo" e "valor líquido estimado" nas cobranças e o novo Anexo VII sobre o split tributário, com prazo de implementação em 01/02/2027 (Anexo VIII).',
     ],
     paraQuem: 'PSPs pagadores e recebedores do Pix e da TED, emissores de QR Code dinâmico, boleto e Pix Automático, e times de QA desses fluxos.',
     emAberto: 'Não encontramos ato conjunto da Receita Federal e do CGIBS com a data de início da operação. Datas mês a mês que circulam na imprensa são de planejamento, não de norma.',
     fontes: [
-      { titulo: 'Split Payment: Manual de Operações 1.0.1 (CGIBS)', url: 'https://www.cgibs.gov.br/upload/arquivos/202609/24101007-split-payment-manual-de-operacoes-v1-0-1.pdf' },
+      { titulo: 'Split Payment: manuais (página do CGIBS)', url: 'https://www.cgibs.gov.br/split-payment' },
       { titulo: 'Catálogo de Mensagens do SPI 5.13.2', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Catalogos/spi.5.13.2.zip` },
       { titulo: 'Manual de Padrões para Iniciação do Pix 2.11.0, Anexos VII e VIII', url: `${MANUAIS}/II_ManualdePadroesparaIniciacaodoPix.pdf` },
     ],
