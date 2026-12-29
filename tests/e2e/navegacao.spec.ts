@@ -81,6 +81,17 @@ test.describe('navegação e SEO', () => {
     await expect(page.getByRole('article').first()).toContainText('Versão atual');
   });
 
+  test('página inicial mostra a última atualização, a mesma data da versão atual nas novidades', async ({ page }) => {
+    await mockSources(page);
+    await page.goto('/');
+    const etiqueta = page.getByTestId('ultima-atualizacao');
+    await expect(etiqueta).toContainText(/Última atualização do site: \d{2}\/\d{2}\/\d{4}/);
+    const data = await etiqueta.locator('time').innerText();
+    await etiqueta.getByRole('link', { name: 'ver o que mudou' }).click();
+    await expect(page).toHaveURL('/novidades/');
+    await expect(page.getByRole('article').first()).toContainText(data);
+  });
+
   test('menu "SPB e TED" leva à área do SPB (gaveta no celular)', async ({ page, isMobile }) => {
     await mockSources(page);
     await page.goto('/');

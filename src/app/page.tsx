@@ -13,6 +13,8 @@ import { JsonLd } from '@/components/JsonLd';
 import { LeadForm } from '@/components/LeadForm';
 import { ToolIcon } from '@/components/ToolIcon';
 import { SITE, TOOLS, secaoDe, type Tool } from '@/lib/tools';
+import { dataBR } from '@/lib/mudancas';
+import { VERSOES } from '@/lib/novidades';
 import { DESCRICAO_SITE, jsonLdSite, metaPagina } from '@/lib/seo';
 
 const TITULO = `${SITE.name} · ${SITE.tagline}`;
@@ -55,6 +57,11 @@ export default function Home() {
         <Typography sx={{ mt: 2, maxWidth: '70ch' }}>
           Consultas rápidas do dia a dia de quem trabalha com Pix e com o sistema financeiro: de quem é um ISPB, quem participa do Pix,
           o que o BCB publicou nos informes do SPI e do STR, e como funciona o limite de consultas do DICT. Tudo de graça e sem cadastro.
+        </Typography>
+        <Typography variant="body2" color="text.secondary" data-testid="ultima-atualizacao" sx={{ mt: 1.5 }}>
+          Última atualização do site: <Box component="time" dateTime={VERSOES[0].data} sx={{ fontWeight: 700, color: 'text.primary' }}>{dataBR(VERSOES[0].data)}</Box>
+          {' · '}
+          <Link href="/novidades/" style={{ color: 'inherit' }}>ver o que mudou</Link>
         </Typography>
       </Box>
 

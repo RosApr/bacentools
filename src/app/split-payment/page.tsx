@@ -47,7 +47,7 @@ const MENSAGENS = [
   { msg: 'pain.013 (solicitação de pagamento)', onde: '<Tax> em <CdtTrfTx>', regra: 'Quem cobra informa. Devedor (ou, sem ele, pagador) com CNPJ. Documento fiscal opcional e de 2 a 4 registros: INF obrigatório e COR opcional para cada tributo. A soma usa o COR, se houver, e não passa de <InstdAmt>.' },
   { msg: 'camt.054 (aviso de lançamento)', onde: '<Tax> em <TxDtls>', regra: 'Repete o bloco da transação para o participante.' },
   { msg: 'STR0008 e PAG0108 (TED)', onde: 'Grupo Split', regra: 'VlrCBS, VlrIBS e CodDocFis. CBS + IBS não passa do valor do lançamento.', link: '/spb/mensagens/#STR0008' },
-  { msg: 'API Pix (versão candidata 2.11.0-rc1)', onde: 'tributo e valorLiquidoEstimado', regra: 'Nas cobranças cob, cobv e cobR e nos webhooks. Prazo de entrada “a definir” no próprio manual.' },
+  { msg: 'API Pix (Manual de Padrões 2.11.0)', onde: 'tributo e valorLiquidoEstimado', regra: 'Nas cobranças cob, cobv e cobR, na pain.013 e nos webhooks. Prazo de implementação: 01/02/2027 (Anexo VIII do manual).' },
 ];
 
 function Secao({ id, titulo, children }: { id: string; titulo: string; children: React.ReactNode }) {

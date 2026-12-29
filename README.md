@@ -8,12 +8,12 @@ Consultas rápidas e simuladores do dia a dia de quem trabalha com pagamentos in
 
 ### 🔗 [bacentools.web.app](https://bacentools.web.app)
 
-**Versão 0.2.1** (22/12/2026) · [o que mudou](https://bacentools.web.app/novidades/)
+**Versão 0.2.2** (29/12/2026) · [o que mudou](https://bacentools.web.app/novidades/)
 
 [![CI](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml)
 [![Dados](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml)
 [![Licença](https://img.shields.io/badge/licença-Apache%202.0-0b4f9c)](LICENSE)
-![Testes](https://img.shields.io/badge/testes-311%20unit%20%2B%20196%20E2E-2e7d32)
+![Testes](https://img.shields.io/badge/testes-311%20unit%20%2B%20198%20E2E-2e7d32)
 [![Contribuições bem-vindas](https://img.shields.io/badge/contribuições-bem--vindas-2e7d32)](CONTRIBUTING.md#sua-primeira-contribuição)
 ![Acessibilidade](https://img.shields.io/badge/axe-WCAG%202.2%20AA-0b4f9c)
 ![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs)

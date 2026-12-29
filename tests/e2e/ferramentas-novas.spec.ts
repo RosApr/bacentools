@@ -11,10 +11,10 @@ test.describe('O que muda no Pix em 2027', () => {
     const topoPix = (await page.getByRole('heading', { name: 'Pix', exact: true }).boundingBox())!.y;
     expect(topoDestaque).toBeLessThan(topoPix);
     await expect(destaque.getByRole('listitem').filter({ hasText: '01/02/2027' })).toContainText('faltam 55 dias');
+    await expect(destaque).toContainText('08/01/2027');
     await expect(destaque).toContainText('01/03/2027');
-    await expect(destaque).toContainText('01/07/2027');
-    await destaque.getByRole('link', { name: /Oferta de crédito/ }).click();
-    await expect(page).toHaveURL('/mudancas-pix/#credito-na-iniciacao');
+    await destaque.getByRole('link', { name: /Limite para usar o dinheiro/ }).click();
+    await expect(page).toHaveURL('/mudancas-pix/#limites-periodo-noturno');
     await page.goto('/');
     await destaque.getByRole('link', { name: 'Ver todas as mudanças' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('O que muda no Pix em 2027');
@@ -25,8 +25,9 @@ test.describe('O que muda no Pix em 2027', () => {
     await mockSources(page);
     await page.goto('/mudancas-pix/');
     const programadas = page.getByRole('region', { name: 'Programadas' }).getByRole('article');
-    await expect(programadas.first()).toContainText('01/02/2027');
-    await expect(programadas.first()).toContainText('Cobrança híbrida');
+    await expect(programadas.first()).toContainText('08/01/2027');
+    await expect(programadas.first()).toContainText('Certificados digitais novos do BCB');
+    await expect(page.getByTestId('mudanca-catalogo-sfn-5-14')).toContainText('26/06/2027');
     await expect(page.getByTestId('mudanca-cobranca-hibrida').getByTestId('contagem')).toHaveText('faltam 55 dias');
     await expect(page.getByTestId('mudanca-credito-na-iniciacao')).toContainText('01/07/2027');
     await expect(page.getByTestId('mudanca-split-tributario')).toContainText('Sem data');

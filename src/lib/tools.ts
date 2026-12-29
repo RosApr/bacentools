@@ -52,7 +52,7 @@ export const TOOLS: Tool[] = [
     description: 'Monte um QR Code Pix estático com chave, valor e txid: gera o Pix Copia e Cola e a imagem, conferidos pelas regras do Manual de Padrões do BCB.',
     icon: 'qrAdd',
     menu: 'Gerador de QR Code Pix',
-    source: 'Manual de Padrões para Iniciação do Pix 2.10.0 (BCB)',
+    source: 'Manual de Padrões para Iniciação do Pix 2.11.0 (BCB)',
   },
   {
     path: '/decodificador-pix/',
@@ -61,7 +61,7 @@ export const TOOLS: Tool[] = [
     description: 'Cole um Pix Copia e Cola e veja chave, valor, txid, URL e CRC, com cada campo conferido contra o Manual de Padrões do BCB.',
     icon: 'qr',
     menu: 'Decodificador Pix (QR Code)',
-    source: 'Manual de Padrões para Iniciação do Pix 2.10.0 (BCB)',
+    source: 'Manual de Padrões para Iniciação do Pix 2.11.0 (BCB)',
   },
   {
     path: '/identificadores-pix/',
