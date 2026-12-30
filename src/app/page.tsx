@@ -21,6 +21,7 @@ export const metadata: Metadata = { ...metaPagina({ path: '/', title: TITULO, de
 
 // "O que muda em 2027" tem destaque próprio no topo, então não se repete entre os cartões
 const PIX = TOOLS.filter((t) => secaoDe(t) === 'pix' && t.path !== '/mudancas-pix/');
+const REFORMA = TOOLS.filter((t) => secaoDe(t) === 'reforma');
 const SPB = TOOLS.filter((t) => secaoDe(t) === 'spb');
 
 function Cartoes({ tools, label }: { tools: Tool[]; label: string }) {
@@ -65,6 +66,14 @@ export default function Home() {
       </Box>
 
       <DestaqueMudancas />
+
+      <Box component="section" aria-labelledby="secao-reforma" sx={{ mb: 5 }}>
+        <Typography id="secao-reforma" variant="h2">Reforma Tributária</Typography>
+        <Typography color="text.secondary" sx={{ mt: 0.5, mb: 1.5, maxWidth: '70ch' }}>
+          A cobrança dos novos tributos começa em 1º de março de 2027. Entenda o que muda e o que isso tem a ver com o Pix, a TED e o boleto.
+        </Typography>
+        <Cartoes tools={REFORMA} label="Reforma Tributária" />
+      </Box>
 
       <Box component="section" aria-labelledby="secao-pix">
         <Typography id="secao-pix" variant="h2" sx={{ mb: 1.5 }}>Pix</Typography>

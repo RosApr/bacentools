@@ -17,6 +17,17 @@ export interface Versao { versao: string; data: string; titulo: string; itens: N
 
 export const VERSOES: Versao[] = [
   {
+    versao: '0.3.0',
+    data: '2026-12-29',
+    titulo: 'Seção nova: Reforma Tributária',
+    itens: [
+      { tipo: 'novo', texto: 'Reforma Tributária explicada em linguagem simples, com o adiamento da cobrança para 1º/03/2027 e o que ainda falta definir.', link: '/reforma-tributaria/' },
+      { tipo: 'novo', texto: 'Linha do tempo interativa de 2026 a 2033: o que muda em cada ano e o que isso pede dos sistemas.', link: '/reforma-tributaria/#linha-do-tempo' },
+      { tipo: 'novo', texto: 'Calculadora da CBS e do IBS de uma venda, com alíquotas reduzidas e crédito das compras.', link: '/reforma-tributaria/#aliquotas' },
+      { tipo: 'melhoria', texto: 'O menu e a página inicial têm uma área própria da Reforma Tributária, com o split payment dentro.' },
+    ],
+  },
+  {
     versao: '0.2.3',
     data: '2026-12-29',
     titulo: 'Split payment atualizado com os manuais de dezembro',
