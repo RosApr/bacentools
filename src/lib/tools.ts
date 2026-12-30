@@ -4,12 +4,12 @@ export interface Tool {
   title: string;
   short: string;
   description: string;
-  icon: 'bank' | 'pix' | 'docs' | 'bucket' | 'flow' | 'qr' | 'qrAdd' | 'id' | 'link' | 'ted' | 'calendar' | 'cnpj' | 'split';
+  icon: 'bank' | 'pix' | 'docs' | 'bucket' | 'flow' | 'qr' | 'qrAdd' | 'id' | 'link' | 'ted' | 'calendar' | 'cnpj' | 'split' | 'reforma';
   source: string;
   /** Ferramentas avulsas ficam num menu da barra do topo, com este nome curto */
   menu?: string;
-  /** Área do site: Pix (padrão) ou SPB/TED, que tem menu e seção próprios */
-  secao?: 'pix' | 'spb';
+  /** Área do site: Pix (padrão), Reforma Tributária ou SPB/TED, que têm menu e seção próprios */
+  secao?: 'pix' | 'reforma' | 'spb';
 }
 
 export const TOOLS: Tool[] = [
@@ -91,12 +91,23 @@ export const TOOLS: Tool[] = [
     source: 'Resoluções BCB 587, 597 e 603/2026 e manuais do Pix (BCB)',
   },
   {
+    path: '/reforma-tributaria/',
+    title: 'Reforma Tributária',
+    short: 'Reforma Tributária',
+    description: 'O que muda com a CBS, o IBS e o Imposto Seletivo, em linguagem simples: linha do tempo de 2026 a 2033, alíquotas, créditos, notas fiscais e o que muda no Pix, na TED e no boleto.',
+    icon: 'reforma',
+    menu: 'Entenda a reforma',
+    secao: 'reforma',
+    source: 'EC 132/2023, LC 214/2025, Receita Federal, CGIBS e Senado',
+  },
+  {
     path: '/split-payment/',
     title: 'Split payment da Reforma Tributária',
     short: 'Split payment',
     description: 'Como a CBS e o IBS saem do pagamento entre empresas no Pix, na TED e no boleto: os dois modelos, a calculadora do valor segregado e o validador do bloco de tributo da pacs.008 e da pain.013.',
     icon: 'split',
     menu: 'Split payment (CBS e IBS)',
+    secao: 'reforma',
     source: 'Manual de Operações do Split Payment 1.1.0 (CGIBS) e Catálogo de Mensagens do SPI 5.13.2 (BCB)',
   },
   {

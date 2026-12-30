@@ -6,7 +6,8 @@ test.describe('navegação e SEO', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('BacenTools');
     const cards = page.getByRole('navigation', { name: 'Ferramentas do Pix' }).getByRole('link');
-    await expect(cards).toHaveCount(11);
+    await expect(cards).toHaveCount(10);
+    await expect(page.getByRole('navigation', { name: 'Reforma Tributária' }).getByRole('link')).toHaveCount(2);
     await expect(page.getByRole('navigation', { name: 'Ferramentas do SPB' }).getByRole('link').first()).toHaveAttribute('href', '/spb/');
     for (const [name, path, h1] of [
       [/^Bancos/, '/bancos/', 'Bancos'],
@@ -17,7 +18,6 @@ test.describe('navegação e SEO', () => {
       [/^Decodificador de QR Code/, '/decodificador-pix/', 'Decodificador de QR Code Pix'],
       [/^Decodificador de EndToEndId/, '/identificadores-pix/', 'Decodificador de EndToEndId e UUID'],
       [/^Simulador de fichas/, '/simulador-dict/', 'Simulador de fichas do DICT'],
-      [/^Split payment/, '/split-payment/', 'Split payment da Reforma Tributária'],
       [/^Gerador e validador de CNPJ/, '/cnpj-alfanumerico/', 'Gerador e validador de CNPJ alfanumérico'],
     ] as const) {
       await page.goto('/');
@@ -36,7 +36,6 @@ test.describe('navegação e SEO', () => {
       ['Decodificador UUID v7 e EndToEndId', '/identificadores-pix/'],
       ['Links oficiais do Pix', '/links-pix/'],
       ['O que muda em 2027', '/mudancas-pix/'],
-      ['Split payment (CBS e IBS)', '/split-payment/'],
       ['CNPJ alfanumérico', '/cnpj-alfanumerico/'],
     ] as const) {
       if (isMobile) {
@@ -55,7 +54,7 @@ test.describe('navegação e SEO', () => {
     await mockSources(page);
     await page.goto('/');
     const travada = () => page.evaluate(() => document.body.style.overflow === 'hidden' || document.body.style.paddingRight !== '');
-    for (const nome of ['Ferramentas', 'SPB e TED']) {
+    for (const nome of ['Ferramentas', 'Reforma Tributária', 'SPB e TED']) {
       await page.getByRole('banner').getByRole('button', { name: nome }).click();
       await expect(page.getByRole('menu')).toBeVisible();
       expect(await travada(), nome).toBe(false);
@@ -66,6 +65,17 @@ test.describe('navegação e SEO', () => {
     await page.getByLabel('Tipo de chave').click();
     await expect(page.getByRole('listbox')).toBeVisible();
     expect(await travada(), 'select').toBe(false);
+  });
+
+  test('a barra do topo cabe na tela em 1200, 1280 e 1440 px', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'no celular os menus do topo viram gaveta');
+    await mockSources(page);
+    await page.goto('/');
+    for (const width of [1200, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 700 });
+      const sobra = await page.getByRole('banner').locator('.MuiToolbar-root').evaluate((b) => b.clientWidth - b.scrollWidth);
+      expect(sobra, `${width}px`).toBeGreaterThanOrEqual(0);
+    }
   });
 
   test('rodapé mostra a versão publicada (package.json + commit) e leva às novidades', async ({ page }) => {
@@ -102,6 +112,22 @@ test.describe('navegação e SEO', () => {
         await page.getByRole('link', { name: item }).click();
       } else {
         await page.getByRole('banner').getByRole('button', { name: 'SPB e TED' }).click();
+        await page.getByRole('menuitem', { name: item }).click();
+      }
+      await expect(page).toHaveURL(path);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
+    }
+  });
+
+  test('menu "Reforma Tributária" leva à página da reforma e ao split payment (gaveta no celular)', async ({ page, isMobile }) => {
+    await mockSources(page);
+    await page.goto('/');
+    for (const [item, path, h1] of [['Entenda a reforma', '/reforma-tributaria/', 'Reforma Tributária'], ['Split payment (CBS e IBS)', '/split-payment/', 'Split payment da Reforma Tributária']] as const) {
+      if (isMobile) {
+        await page.getByRole('button', { name: 'Abrir menu' }).click();
+        await page.getByRole('link', { name: item }).click();
+      } else {
+        await page.getByRole('banner').getByRole('button', { name: 'Reforma Tributária' }).click();
         await page.getByRole('menuitem', { name: item }).click();
       }
       await expect(page).toHaveURL(path);
